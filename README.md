@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # DRIPTIDE — Project Structure
 
 ```
@@ -62,3 +63,6 @@ driptide/
 - Collection page ki sticky bar/filter sidebar fixed header ke neeche sahi chipakti hai
 - Mobile filter drawer ab header ke upar khulta hai
 - `signature-collection.html` purana duplicate tha (index.html wala naya version hai), isliye alag file nahi rakhi
+=======
+# Driptide
+>>>>>>> 358742cdae1580a11a32b7fb53e4bbd3e59f65d3
