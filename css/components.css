@@ -1,0 +1,12 @@
+/* ==========================================================
+   COMPONENTS — shared pieces (scroll reveal, fly-to-cart image, toast)
+   ========================================================== */
+
+/* Scroll reveal */
+.reveal{opacity:0;transform:translateY(46px);transition:opacity 1s var(--ease),transform 1s var(--ease);transition-delay:calc(var(--d,0)*.09s)}
+.reveal.in{opacity:1;transform:none}
+
+/* Fly to cart + toast */
+.fly{position:fixed;z-index:120;object-fit:cover;border-radius:12px;pointer-events:none;box-shadow:0 12px 30px rgba(0,0,0,.35)}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,30px);background:#111;color:#fff;padding:13px 22px;border-radius:99px;font-size:14px;z-index:130;opacity:0;transition:.5s var(--ease);pointer-events:none;border:1px solid rgba(255,255,255,.15)}
+.toast.show{opacity:1;transform:translate(-50%,0)}

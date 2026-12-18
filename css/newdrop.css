@@ -1,0 +1,206 @@
+/* ==========================================================
+   NEW DROP — "A new kind of everyday" product cards
+   Theme: black / white / grey
+   ========================================================== */
+
+.nd{padding:15vh 4vw}
+.nd-head{display:flex;justify-content:space-between;align-items:flex-end;gap:24px;flex-wrap:wrap;margin-bottom:6vh}
+.nd-eyebrow{font-size:12px;letter-spacing:.18em;text-transform:uppercase;color:var(--muted);margin-bottom:18px}
+.nd-head h2{font-size:clamp(34px,5.6vw,80px);font-weight:500;letter-spacing:-.04em;line-height:1}
+.nd-link{font-size:15px;text-decoration:underline;text-underline-offset:5px;white-space:nowrap}
+
+.nd-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(12px,1.6vw,22px)}
+
+/* ---------- CARD ---------- */
+
+/* NEW DROP — Complete bordered product card */
+
+.pc {
+  min-width: 0;
+  padding: 8px;
+  background: #fff;
+  border: 1px solid #dededb;
+  border-radius: 20px;
+  overflow: hidden;
+}
+
+/* Product image */
+.pc-media {
+  position: relative;
+  width: 100%;
+  aspect-ratio: 3 / 4;
+  border: none;
+  border-radius: 14px;
+  overflow: hidden;
+  background-color: #f5f5f3;
+  background-size: cover;
+  background-position: center top;
+      border: 1px solid #e2e2e2;
+}
+
+/* Product information */
+.pc-info {
+  padding: 13px 4px 5px;
+  background: transparent;
+}
+
+.pc-row {
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: 8px;
+}
+
+.pc-row h3 {
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.pc-row b {
+  font-size: 14px;
+  font-weight: 500;
+  white-space: nowrap;
+}
+
+/* Colour swatches */
+.pc-swatches {
+  display: flex;
+  gap: 8px;
+  margin-top: 9px;
+  align-items: center;
+}
+
+/* Mobile */
+@media (max-width: 760px) {
+  .pc {
+    padding: 6px;
+    border-radius: 15px;
+  }
+
+  .pc-media {
+    border-radius: 11px;
+  }
+
+  .pc-info {
+    padding: 11px 3px 5px;
+  }
+
+  .pc-row h3 {
+    font-size: 13px;
+  }
+
+  .pc-row b {
+    font-size: 12px;
+  }
+}
+
+
+/* Heart */
+.pc-wish{
+  position:absolute;top:12px;right:12px;z-index:4;
+  width:38px;height:38px;border-radius:50%;
+  background:#fff;color:var(--ink);display:grid;place-items:center;
+  box-shadow:0 2px 8px rgba(0,0,0,.08);
+  transition:background .3s var(--ease),color .3s var(--ease),transform .3s var(--ease);
+}
+.pc-wish svg{width:18px;height:18px}
+.pc-wish:hover{transform:scale(1.06)}
+.pc-wish.on{background:var(--ink);color:#fff}
+.pc-wish.on svg{fill:currentColor}
+
+/* Quick add pill */
+.pc-quick{
+  position:absolute;left:12px;right:12px;bottom:12px;z-index:3;
+  height:44px;border-radius:99px;background:#0d0d0d;color: white;
+  font-size:14px;font-weight:500;letter-spacing:-.01em;
+  box-shadow:0 2px 10px rgba(0,0,0,.08);
+  opacity:0;transform:translateY(10px);
+  transition:opacity .45s var(--ease),transform .45s var(--ease),background .3s,color .3s;
+  border: 1px solid gray;
+}
+.pc:hover .pc-quick,.pc:focus-within .pc-quick{opacity:1;transform:none}
+.pc-quick:hover{background:var(--ink);color:#fff}
+.pc.sizing .pc-quick{opacity:0;pointer-events:none}
+@media (hover:none){ .pc-quick{opacity:1;transform:none} }
+
+/* Size chooser (card ke andar, neeche se khulta hai) */
+.pc-sizes{
+  position:absolute;left:10px;right:10px;bottom:10px;z-index:5;
+  background:#fff;border-radius:18px;padding:14px;
+  box-shadow:0 12px 30px rgba(0,0,0,.18);
+  transform:translateY(calc(100% + 20px));opacity:0;
+  transition:transform .5s var(--ease),opacity .3s;
+}
+.pc.sizing .pc-sizes{transform:none;opacity:1}
+.pc-sizes-top{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;font-size:13px;font-weight:600}
+.pc-x{width:28px;height:28px;border-radius:50%;font-size:18px;line-height:1;background:#f0f0ee;display:grid;place-items:center}
+.pc-x:hover{background:#e3e3e0}
+.pc-chips{display:grid;grid-template-columns:repeat(4,1fr);gap:8px}
+.pc-chip{
+  height:40px;border-radius:99px;border:1px solid var(--line);
+  font-size:14px;font-weight:500;background:#fff;
+  transition:background .2s,color .2s,border-color .2s;
+}
+.pc-chip:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+
+/* Info */
+.pc-info{padding:14px 2px 0}
+.pc-row{display:flex;justify-content:space-between;align-items:baseline;gap:10px}
+.pc-row h3{font-size:15px;font-weight:600;letter-spacing:-.01em;min-width:0}
+.pc-row b{font-size:14px;font-weight:500;white-space:nowrap}
+.pc-sub{font-size:13px;color:var(--muted);margin-top:4px}
+
+/* ---------- RESPONSIVE ---------- */
+@media (max-width:1100px){
+  .nd-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (max-width:760px){
+  .nd{padding:11vh 5vw}
+  .nd-head{margin-bottom:32px}
+  .nd-link{font-size:14px}
+  .nd-grid{gap:14px}
+  .pc-media{border-radius:14px}
+  .pc-wish{width:34px;height:34px;top:10px;right:10px}
+  .pc-wish svg{width:16px;height:16px}
+  .pc-quick{left:10px;right:10px;bottom:10px;height:40px;font-size:13px;opacity:1;transform:none}
+  .pc-sizes{left:8px;right:8px;bottom:8px;padding:12px;border-radius:14px}
+  .pc-chip{height:36px;font-size:13px}
+  .pc-info{padding-top:12px}
+  .pc-row h3{font-size:14px}
+  .pc-row b{font-size:13px}
+  .pc-sub{font-size:12px}
+}
+@media (max-width:360px){
+  .nd-grid{grid-template-columns:1fr}
+}
+/* Colour swatches */
+.pc-swatches{display:flex;gap:8px;margin-top:8px;align-items:center}
+.pc-swatch{
+  width:16px;height:16px;border-radius:50%;
+  background:var(--c);
+
+}
+.pc-swatch.on{box-shadow:0 0 0 2px #fff, 0 0 0 3px var(--ink)}
+
+.pc-product-img {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  object-position: top center;
+  transition: transform .45s cubic-bezier(.22,1,.36,1),
+              opacity .35s ease;
+  z-index: 1;
+}
+
+.pc-media.slide .pc-product-img {
+  transform: translateX(-100%);
+  opacity: 0;
+}
+
+.pc-wish,
+.pc-quick,
+.pc-sizes {
+  z-index: 4;
+}

@@ -1,0 +1,14 @@
+/* ==========================================================
+   FOOTER / CONTACT
+   ========================================================== */
+
+.foot{background:#0c0c0d;color:#fff;padding:14vh 4vw 5vh}
+.foot h2{font-size:clamp(40px,8vw,140px);font-weight:500;letter-spacing:-.045em;line-height:.95}
+.foot h2 a{border-bottom:2px solid rgba(255,255,255,.25);transition:border-color .3s}
+.foot h2 a:hover{border-color:#fff}
+.foot-row{display:flex;justify-content:space-between;align-items:flex-end;gap:40px;flex-wrap:wrap;margin-top:10vh}
+.news{display:flex;gap:10px;flex-wrap:wrap}
+.news input{background:transparent;border:1px solid rgba(255,255,255,.25);border-radius:99px;padding:14px 20px;color:#fff;font:inherit;font-size:14px;min-width:240px}
+.news button{background:#fff;color:#111;border-radius:99px;padding:14px 24px;font-size:14px;font-weight:600}
+.copy{font-size:12px;color:rgba(255,255,255,.5);margin-top:6vh}
+.foot-social{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7}
