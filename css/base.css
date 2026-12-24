@@ -33,3 +33,12 @@ a{color:inherit;text-decoration:none}
 @media (prefers-reduced-motion:reduce){
   *{animation-duration:.01s!important;animation-delay:0s!important;transition-duration:.01s!important}
 }
+
+
+
+
+.pdp {
+  background: var(--bg);
+  color: var(--ink);
+  padding: calc(var(--hdr) + 28px) 24px 90px;
+}

@@ -12,3 +12,82 @@
 .news button{background:#fff;color:#111;border-radius:99px;padding:14px 24px;font-size:14px;font-weight:600}
 .copy{font-size:12px;color:rgba(255,255,255,.5);margin-top:6vh}
 .foot-social{font-size:14px;color:rgba(255,255,255,.6);line-height:1.7}
+/* ---------- SOCIAL ---------- */
+
+.foot-social {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.foot-label {
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: rgba(255, 255, 255, .55);
+}
+
+.foot-icons {
+  list-style: none;
+  display: flex;
+  gap: 12px;
+}
+
+.foot-ico {
+  position: relative;
+  width: 52px;
+  height: 52px;
+  border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, .22);
+  display: grid;
+  place-items: center;
+  color: #fff;
+  overflow: hidden;
+  isolation: isolate;
+  transition: color .4s ease, border-color .4s ease, transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+/* Hover par white fill neeche se upar aata hai */
+.foot-ico::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 50%;
+  background: #fff;
+  transform: translateY(101%);
+  transition: transform .55s cubic-bezier(.22, 1, .36, 1);
+}
+
+.foot-ico svg {
+  width: 22px;
+  height: 22px;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1);
+}
+
+.foot-ico:hover {
+  color: #0c0c0d;
+  border-color: #fff;
+  transform: translateY(-3px);
+}
+
+.foot-ico:hover::before { transform: none; }
+.foot-ico:hover svg { transform: rotate(-8deg) scale(1.05); }
+
+.foot-ico:focus-visible {
+  outline: 2px solid #fff;
+  outline-offset: 3px;
+}
+
+/* Footer dikhne par icons ek ek kar ke aate hain */
+.foot-icons li {
+  opacity: 0;
+  transform: translateY(16px);
+  transition: opacity .7s ease, transform .8s cubic-bezier(.22, 1, .36, 1);
+  transition-delay: calc(var(--d, 0) * 120ms + 300ms);
+}
+
+.foot.is-in .foot-icons li {
+  opacity: 1;
+  transform: none;
+}

@@ -22,21 +22,21 @@
         </h2>
       </div>
 
-      <!-- Current image -->
-      <img
-        class="mc-img is-visible"
-        id="mcImg"
-        src="images/looks/3-girls-black.png"
-        alt="Three women wearing DRIPTIDE comfort sets"
-      >
+      <!-- MODEL WRAPPER: images + dots stay together -->
+   <div class="mc-model">
+  <div class="mc-model-wrap">
 
-      <!-- Next image for smooth crossfade -->
-      <img
-        class="mc-img"
-        id="mcImgNext"
-        alt=""
-        aria-hidden="true"
-      >
+    <!-- Current background layer -->
+    <div class="mc-bg is-visible" id="mcBg"></div>
+
+    <!-- Next background layer (crossfade ke liye) -->
+    <div class="mc-bg" id="mcBgNext"></div>
+
+    <!-- Product dots -->
+    <div class="mc-dots" id="mcDots"></div>
+
+  </div>
+</div>
 
       <!-- Color swatches -->
       <div class="mc-swatches mc-swatches-vertical"
@@ -67,9 +67,6 @@
         </button>
 
       </div>
-
-      <!-- Product dots -->
-      <div class="mc-dots" id="mcDots"></div>
 
       <p class="mc-hint">Tap a pulsing dot</p>
 

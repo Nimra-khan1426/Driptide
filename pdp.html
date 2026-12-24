@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Product | DRIPTIDE</title>
+  <meta name="description" content="DRIPTIDE product details. Choose color and size, add to bag.">
+
+  <link rel="icon" href="data:,">
+
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter+Tight:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
+
+  <!-- Styles (order important hai) -->
+  <link rel="stylesheet" href="css/base.css">
+  <link rel="stylesheet" href="css/components.css">
+  <link rel="stylesheet" href="css/header.css">
+  <link rel="stylesheet" href="css/footer.css">
+  <link rel="stylesheet" href="css/look-detail.css">
+  <link rel="stylesheet" href="css/newdrop.css">
+  <link rel="stylesheet" href="css/cart.css">
+  <link rel="stylesheet" href="css/pdp.css">
+</head>
+
+<body>
+
+  <div data-include="header"></div>
+
+  <main>
+    <div data-include="pdp"></div>
+      <div data-include="newdrop"></div>
+  </main>
+
+  <div data-include="footer"></div>
+  <div data-include="look-detail"></div>
+  <div data-include="cart-drawer"></div>
+
+  <!-- Sections (HTML) -->
+  <script src="sections/header.js"></script>
+  <script src="sections/pdp.js"></script>
+
+  <script src="sections/footer.js"></script>
+  <script src="sections/look-detail.js"></script>
+  <script src="sections/cart-drawer.js"></script>
+
+  <!-- Data -->
+  <script src="js/data/looks.js"></script>
+  <script src="js/data/signature-data.js"></script>
+  <script src="js/data/product-data.js"></script>
+
+  <!-- Logic (order important hai) -->
+  <script src="js/utils.js"></script>
+  <script src="js/cart.js"></script>
+  <script src="js/look-detail.js"></script>
+  <script src="js/header.js"></script>
+  <script src="js/newdrop.js"></script>
+
+  <script src="js/footer.js"></script>
+  <script src="js/reveal.js"></script>
+
+  <script src="js/pdp.js"></script>
+  <script src="js/pdp-main.js"></script>
+
+</body>
+</html>

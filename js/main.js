@@ -20,12 +20,15 @@
   D.initCart();
   D.initLookDetail();
   D.initHeader();
+  D.initSeasonHero();
   D.initHero();
   D.initSignature();
   D.initMoreComfort();
-   if (D.initVideoReveal) D.initVideoReveal();
-  D.initCollections();
   D.initNewDrop();
+  D.initAbout();
+  D.initOffer();
   D.initFooter();
   D.initReveal();
 })();
+
+

@@ -7,8 +7,8 @@
 <header class="hdr" id="hdr">
   <a href="#home" class="logo">DRIPTIDE</a>
   <nav class="nav" id="nav" aria-label="Main">
-    <a href="#home" class="active">Home</a>
-    <a href="#collections">Collections</a>
+    <a href="index.html" class="active">Home</a>
+    <a href="pdp.html">Collections</a>
     <a href="#about">About</a>
     <a href="#contact">Contact</a>
   </nav>

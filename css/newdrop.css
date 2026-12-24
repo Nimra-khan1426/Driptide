@@ -49,6 +49,7 @@
   justify-content: space-between;
   align-items: baseline;
   gap: 8px;
+  
 }
 
 .pc-row h3 {
@@ -174,7 +175,8 @@
   .nd-grid{grid-template-columns:1fr}
 }
 /* Colour swatches */
-.pc-swatches{display:flex;gap:8px;margin-top:8px;align-items:center}
+.pc-swatches{display:flex;gap:8px;align-items:center;
+}
 .pc-swatch{
   width:16px;height:16px;border-radius:50%;
   background:var(--c);
@@ -203,4 +205,38 @@
 .pc-quick,
 .pc-sizes {
   z-index: 4;
+}
+/* ---------- PAGE COVER (PDP open/close animation, hero look jaisa) ---------- */
+.page-cover {
+  position: fixed;
+  inset: 0;
+  z-index: 9000;
+  background: #0c0c0d;
+  pointer-events: none;
+  clip-path: circle(0px at var(--ox, 50%) var(--oy, 50%));
+  transition: clip-path 1s cubic-bezier(.76, 0, .24, 1);
+}
+.page-cover.open {
+  clip-path: circle(150vmax at var(--ox, 50%) var(--oy, 50%));
+}
+
+
+/* ---------- PAGE OPEN: click wali jagah se circle, naya page usmein khule ---------- */
+@view-transition {
+  navigation: auto;
+}
+
+::view-transition-old(root),
+::view-transition-new(root) {
+  animation: none;
+  mix-blend-mode: normal;
+}
+
+html.vt-circle::view-transition-new(root) {
+  animation: vt-circle-reveal 1s cubic-bezier(.76, 0, .24, 1) both;
+}
+
+@keyframes vt-circle-reveal {
+  from { clip-path: circle(0px at var(--vt-x, 50%) var(--vt-y, 50%)); }
+  to   { clip-path: circle(150vmax at var(--vt-x, 50%) var(--vt-y, 50%)); }
 }

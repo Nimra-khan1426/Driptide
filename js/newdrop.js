@@ -4,19 +4,21 @@
    - Quick add    -> size chooser khulta hai
    - Swatch       -> colour select (image bhi badal sakti hai)
    - Size chip    -> selected colour ke saath cart mein add + fly + bag drawer
+   - Card click   -> us product ka PDP khulta hai (selected colour ke saath)
    ========================================================== */
 (function () {
   'use strict';
   const D = (window.Driptide = window.Driptide || {});
   const { $, money } = D;
+
   const PRODUCTS = [
     {
       id: 'transit-coat', name: 'The Transit Coat', price: 188,
       img: 'images/drop/transit-graphite.jpg',
       sizes: ['S', 'M', 'L', 'XL'],
       colors: [
-        { name: 'Graphite', hex: '#3b3b3f', img: 'images/drop/transit-graphite.jpg'  },
-        { name: 'Beige',    hex: '#d7cbbb',img : 'images/drop/transit-beige.jpg' }
+        { name: 'Graphite', hex: '#3b3b3f', img: 'images/drop/transit-graphite.jpg' },
+        { name: 'Beige',    hex: '#d7cbbb', img: 'images/drop/transit-beige.jpg' }
       ]
     },
     {
@@ -34,7 +36,7 @@
       sizes: ['S', 'M', 'L', 'XL'],
       colors: [
         { name: 'black', hex: '#0b0b0b', img: 'images/drop/tee-black.jpg' },
-        { name: 'blue',         hex: '#0e0851', img: 'images/drop/tee-blue.jpg' }
+        { name: 'blue',  hex: '#0e0851', img: 'images/drop/tee-blue.jpg' }
       ]
     },
     {
@@ -43,13 +45,14 @@
       sizes: ['S', 'M', 'L', 'XL'],
       colors: [
         { name: 'Slate', hex: '#d2dae3', img: 'images/drop/sweat-beige.jpg' },
-        { name: 'Cream', hex: '#311002', img: 'images/drop/sweat-mehroon.jpg'}
+        { name: 'Cream', hex: '#311002', img: 'images/drop/sweat-mehroon.jpg' }
       ]
     }
   ];
 
   // Har product ka selected colour (swatch click par update hota hai)
   const selected = PRODUCTS.map((p) => p.colors[0]);
+  const selectedIdx = PRODUCTS.map(() => 0);
 
   const WISH_KEY = 'driptide-drop-wish';
   const HEART =
@@ -67,11 +70,8 @@
 
     return `
   <article class="pc reveal" style="--d:${i % 4}" data-card="${i}">
-   <div class="pc-media" data-img="${i}">
-
-  <img class="pc-product-img"
-       src="${p.img}"
-       alt="${p.name}">
+    <div class="pc-media" data-img="${i}">
+      <img class="pc-product-img" src="${p.img}" alt="${p.name}">
       <button class="pc-wish${saved ? ' on' : ''}" data-wish="${i}" aria-pressed="${saved}" aria-label="Save ${p.name}">${HEART}</button>
       <button class="pc-quick" data-quick="${i}" aria-expanded="false">Quick add</button>
       <div class="pc-sizes" role="group" aria-label="Choose size">
@@ -107,24 +107,24 @@
     card.querySelector('.pc-quick').setAttribute('aria-expanded', String(open));
   }
 
-function pickSwatch(i, k, sw) {
-  const p = PRODUCTS[i];
-  const col = p.colors[k];
-  selected[i] = col;
+  function pickSwatch(i, k, sw) {
+    const p = PRODUCTS[i];
+    const col = p.colors[k];
+    selected[i] = col;
+    selectedIdx[i] = k;
 
-  sw.parentElement.querySelectorAll('.pc-swatch')
-    .forEach((b) => b.classList.toggle('on', b === sw));
+    sw.parentElement.querySelectorAll('.pc-swatch')
+      .forEach((b) => b.classList.toggle('on', b === sw));
 
-  const media = document.querySelector(`[data-img="${i}"]`);
-  const img = media.querySelector('.pc-product-img');
+    const media = document.querySelector(`[data-img="${i}"]`);
+    const img = media.querySelector('.pc-product-img');
 
-  media.classList.add('slide');
-
-  setTimeout(() => {
-    img.src = col.img || p.img;
-    media.classList.remove('slide');
-  }, 350);
-}
+    media.classList.add('slide');
+    setTimeout(() => {
+      img.src = col.img || p.img;
+      media.classList.remove('slide');
+    }, 350);
+  }
 
   async function addFromSize(i, size, btn) {
     const p = PRODUCTS[i];
@@ -132,7 +132,6 @@ function pickSwatch(i, k, sw) {
     const media = btn.closest('.pc-media');
     setSizing(i, false);
 
-    // Cart mein selected colour ka naam + image jaye
     D.addItem({ id: p.id, name: p.name, price: p.price, color: col.name, img: col.img || p.img }, size);
     D.toast && D.toast(p.name + ' (' + col.name + ', ' + size + ') added to bag');
 
@@ -140,6 +139,17 @@ function pickSwatch(i, k, sw) {
     D.openCart();
   }
 
+   function setVtOrigin(x, y) {
+    try {
+      sessionStorage.setItem('driptide-vt', JSON.stringify({ x, y }));
+    } catch (e) {}
+  }
+
+  function openPdp(i, x, y) {
+    const p = PRODUCTS[i];
+    setVtOrigin(x, y);
+    location.href = `pdp.html?id=${encodeURIComponent(p.id)}&c=${selectedIdx[i]}`;
+  }
   function onGridClick(e) {
     const w = e.target.closest('[data-wish]');
     if (w) { e.stopPropagation(); toggleWish(+w.dataset.wish); return; }
@@ -160,14 +170,27 @@ function pickSwatch(i, k, sw) {
     if (sw) { pickSwatch(+sw.dataset.swatch, +sw.dataset.k, sw); return; }
 
     const s = e.target.closest('[data-size]');
-    if (s) addFromSize(+s.dataset.size, s.dataset.s, s);
+    if (s) { addFromSize(+s.dataset.size, s.dataset.s, s); return; }
+
+    if (e.target.closest('.pc-sizes')) return;
+
+    // Baaki jagah click (image ya naam) -> PDP
+       const card = e.target.closest('[data-card]');
+    if (card) {
+      const hasPoint = e.clientX || e.clientY;
+      const x = hasPoint ? e.clientX : window.innerWidth / 2;
+      const y = hasPoint ? e.clientY : window.innerHeight / 2;
+      openPdp(+card.dataset.card, x, y);
+    
+    }
   }
 
   function initNewDrop() {
     const grid = $('#ndGrid');
+    if (!grid) return;
     grid.innerHTML = PRODUCTS.map(cardHTML).join('');
     grid.addEventListener('click', onGridClick);
   }
 
-  Object.assign(D, { initNewDrop });
+   Object.assign(D, { initNewDrop, setVtOrigin });
 })();

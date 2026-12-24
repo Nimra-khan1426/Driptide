@@ -70,8 +70,10 @@ function initHeader() {
       }),
     { threshold: 0.45 }
   );
-  ['home', 'collections', 'about', 'contact'].forEach((id) => secObs.observe($('#' + id)));
-}
+  ['home', 'collections', 'about', 'contact'].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) secObs.observe(el);
+  });}
 
   Object.assign(D, { initHeader });
 })();

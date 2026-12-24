@@ -1,0 +1,288 @@
+/* ==========================================================
+   SEASON HERO — vertical strip transition, copy swap, auto-advance
+   ========================================================== */
+
+.sh {
+  position: relative;
+  height: 100vh;
+  height: 100svh;
+  min-height: 640px;
+  background: #f3f3f1;
+  padding: calc(var(--hdr) + 16px) 24px 24px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.sh-grid {
+  height: 100%;
+  max-width: 1600px;
+  margin: 0 auto;
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 24px;
+}
+
+/* ---------- COPY ---------- */
+
+.sh-copy {
+  position: relative;
+  z-index: 4;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  padding: clamp(12px, 2vw, 32px);
+}
+
+.sh-kicker {
+  font-size: 12px;
+  letter-spacing: .18em;
+  text-transform: uppercase;
+  color: var(--muted);
+}
+
+.sh-text {
+  margin-top: auto;
+  transition: opacity .45s ease, transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.sh-text.is-swap {
+  opacity: 0;
+  transform: translateY(18px);
+}
+
+.sh-label {
+  font-size: 13px;
+  color: #111;
+  margin-bottom: 14px;
+}
+
+.sh-title {
+  font-size: clamp(44px, 6vw, 104px);
+  font-weight: 500;
+  letter-spacing: -.045em;
+  line-height: .95;
+}
+
+.sh-desc {
+  margin: 20px 0 0;
+  max-width: 36ch;
+  font-size: 15px;
+  line-height: 1.55;
+  color: #333;
+}
+
+/* CTA: offer wala style, light background ke liye */
+.sh-cta {
+  align-self: flex-start;
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: inline-flex;
+  align-items: center;
+  gap: 14px;
+  height: 54px;
+  margin-top: 26px;
+  padding: 0 7px 0 24px;
+  border-radius: 99px;
+  background: #000;
+  color: #fff;
+  border: 1px solid #000;
+  font-size: 15px;
+  font-weight: 500;
+  transition: color .45s ease;
+}
+
+.sh-cta::before {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: -1;
+  border-radius: 99px;
+  background: #fff;
+  transform: translateX(-102%);
+  transition: transform .6s cubic-bezier(.22, 1, .36, 1);
+}
+
+.sh-cta:hover::before { transform: none; }
+.sh-cta:hover { color: #000; }
+
+.sh-arrow {
+  width: 40px;
+  height: 40px;
+  border-radius: 50%;
+  background: #fff;
+  color: #000;
+  display: grid;
+  place-items: center;
+  font-style: normal;
+  flex-shrink: 0;
+  transition: transform .5s cubic-bezier(.22, 1, .36, 1), background-color .4s ease, color .4s ease;
+}
+
+.sh-arrow svg { width: 16px; height: 16px; }
+
+.sh-cta:hover .sh-arrow {
+  transform: translateX(3px);
+  background: #000;
+  color: #fff;
+}
+
+/* Footer row: count + nav */
+.sh-foot {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  margin-bottom: 18px;
+}
+
+.sh-count {
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+  color: #111;
+}
+
+.sh-nav {
+  display: flex;
+  gap: 10px;
+}
+
+/* Progress bar (auto-advance) */
+.sh-progress {
+  height: 2px;
+  background: rgba(0, 0, 0, .12);
+  border-radius: 2px;
+  overflow: hidden;
+}
+
+.sh-progress i {
+  display: block;
+  height: 100%;
+  width: 0;
+  background: #000;
+}
+
+.sh-progress.run i {
+  animation: sh-prog 6s linear forwards;
+}
+
+.sh:hover .sh-progress i {
+  animation-play-state: paused;
+}
+
+@keyframes sh-prog {
+  to { width: 100%; }
+}
+
+/* ---------- MEDIA: strips ---------- */
+
+.sh-media {
+  position: relative;
+  border-radius: 28px;
+  overflow: hidden;
+  background: #dedcd7;
+  isolation: isolate;
+}
+
+.sh-layer {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+}
+
+.sh-layer.is-active { z-index: 2; }
+
+/* Har strip ek vertical slice, image ka ek hissa dikhati hai */
+.sh-strip {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 16.6667%;
+  left: calc(var(--k) * 16.6667%);
+  background-repeat: no-repeat;
+  opacity: 0;
+  transform: translateY(8%) scale(1.06);
+}
+
+/* Naya slide: strips neeche se stagger ho kar aati hain */
+.sh-layer.is-active .sh-strip {
+  opacity: 1;
+  transform: none;
+  transition:
+    transform 1.2s cubic-bezier(.22, 1, .36, 1) calc(var(--k) * 80ms),
+    opacity .8s ease calc(var(--k) * 80ms);
+}
+
+/* Purana slide: strips upar ki taraf fade hoti hain */
+.sh-layer.is-out .sh-strip {
+  opacity: 0;
+  transform: translateY(-8%) scale(1.04);
+  transition:
+    transform 1s cubic-bezier(.22, 1, .36, 1) calc(var(--k) * 50ms),
+    opacity .7s ease calc(var(--k) * 50ms);
+}
+
+/* Bada vertical word */
+.sh-vert {
+  position: absolute;
+  z-index: 3;
+  left: clamp(14px, 2vw, 28px);
+  top: 50%;
+  writing-mode: vertical-rl;
+  transform: translateY(-50%) rotate(180deg);
+  font-size: clamp(72px, 11vw, 200px);
+  line-height: .8;
+  font-weight: 700;
+  letter-spacing: -.05em;
+  color: rgba(255, 255, 255, .92);
+  white-space: nowrap;
+  pointer-events: none;
+  transition: opacity .45s ease;
+}
+
+.sh-vert.is-swap { opacity: 0; }
+
+/* ---------- RESPONSIVE ---------- */
+
+@media (max-width: 900px) {
+  .sh {
+    height: auto;
+    min-height: 0;
+    padding: calc(var(--hdr) + 12px) 14px 20px;
+  }
+  .sh-grid {
+    grid-template-columns: 1fr;
+    height: auto;
+    gap: 16px;
+  }
+  .sh-media {
+    order: -1;
+    height: 62vh;
+    min-height: 380px;
+    border-radius: 20px;
+  }
+  .sh-vert {
+    font-size: 64px;
+    left: 12px;
+  }
+  .sh-copy { padding: 0 4px; }
+  .sh-title { font-size: clamp(40px, 11vw, 64px); }
+}
+
+/* ---------- REDUCED MOTION ---------- */
+
+@media (prefers-reduced-motion: reduce) {
+  .sh-strip,
+  .sh-layer.is-active .sh-strip,
+  .sh-layer.is-out .sh-strip,
+  .sh-text,
+  .sh-vert,
+  .sh-cta::before,
+  .sh-arrow {
+    transition: none !important;
+    animation: none !important;
+  }
+  .sh-strip { opacity: 1; transform: none; }
+  .sh-layer.is-out .sh-strip { opacity: 0; }
+  .sh-progress i { width: 100%; }
+}
